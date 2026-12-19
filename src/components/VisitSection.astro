@@ -1,0 +1,327 @@
+---
+import { SITE_DATA } from "../data/site";
+
+const { visit, featuredOutlet, contact } = SITE_DATA;
+---
+
+<section
+  id="visit"
+  class="bg-cream bg-cafe-grain py-14 sm:py-20 lg:py-24 scroll-mt-24"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="max-w-2xl mb-10">
+      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta mb-2">
+        {visit.eyebrow}
+      </p>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-espresso leading-[1.12]">
+        {visit.title}
+      </h2>
+      <p class="mt-3 text-sm sm:text-base text-ink/75 leading-relaxed">
+        {visit.subtitle}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <!-- Left Column: Sector 4 Info + Embedded Google Maps -->
+      <div class="lg:col-span-6 flex flex-col gap-5">
+        <div class="rounded-3xl bg-sand/75 border border-espresso/12 p-6">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="inline-flex items-center rounded-full bg-terracotta/12 border border-terracotta/25 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-terracotta">
+              Featured Outlet
+            </span>
+            <span class="text-xs font-semibold text-espresso">
+              {featuredOutlet.rating}
+            </span>
+          </div>
+
+          <h3 class="font-display text-2xl font-bold text-espresso">
+            {featuredOutlet.label}
+          </h3>
+
+          <address class="not-italic mt-3 space-y-2 text-sm sm:text-[15px] text-ink/85 leading-relaxed">
+            <p class="flex items-start gap-2.5">
+              <svg
+                class="h-4 w-4 text-terracotta shrink-0 mt-1"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>{featuredOutlet.address}</span>
+            </p>
+            <p class="flex items-center gap-2.5 font-medium text-espresso">
+              <svg
+                class="h-4 w-4 text-terracotta shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span>{featuredOutlet.hours}</span>
+            </p>
+            <p class="text-xs text-roast/80 pl-[26px]">
+              Typical spend: {featuredOutlet.priceRange} · {contact.phoneDisplay}
+            </p>
+          </address>
+
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <a
+              href={featuredOutlet.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-terracotta px-5 text-sm font-semibold text-cream shadow-sm transition-colors hover:bg-roast focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-sand"
+            >
+              <span>Get Directions</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href={contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full border border-espresso/25 bg-cream px-5 text-sm font-semibold text-espresso transition-colors hover:bg-espresso hover:text-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-espresso focus-visible:ring-offset-2 focus-visible:ring-offset-sand"
+            >
+              <span>WhatsApp (Demo)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Embedded Google Maps with Offline Fallback Card Behind It -->
+        <div class="relative overflow-hidden rounded-3xl border border-espresso/15 bg-sand h-64 sm:h-72 shadow-sm">
+          <!-- Offline / Blocked Iframe Fallback -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-sand to-cream">
+            <p class="font-display text-lg font-bold text-espresso">
+              HUDA Market, Sector 4, Gurugram
+            </p>
+            <p class="mt-1 text-xs text-roast/80 max-w-xs">
+              {featuredOutlet.landmark}. Map preview loads online.
+            </p>
+            <a
+              href={featuredOutlet.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-full bg-espresso px-5 text-xs font-semibold text-cream hover:bg-terracotta transition-colors"
+            >
+              Open in Google Maps
+            </a>
+          </div>
+
+          <!-- Live Google Maps Embed -->
+          <iframe
+            src={visit.mapEmbedUrl}
+            title="Map showing B Ten Cafe at HUDA Market, Sector 4, Gurugram"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="relative z-10 h-full w-full border-0"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Right Column: Bulk Orders, Office Chai & Franchise Form -->
+      <div class="lg:col-span-6">
+        <div class="rounded-3xl bg-espresso bg-cafe-grain-dark text-cream border border-espresso p-6 sm:p-8 shadow-xl shadow-espresso/12">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold mb-2">
+            Enquiries & Events
+          </p>
+          <h3 class="font-display text-2xl sm:text-[1.75rem] font-bold text-cream leading-snug">
+            {visit.formTitle}
+          </h3>
+          <p class="mt-2 text-sm text-sand/80 leading-relaxed">
+            {visit.formSubtitle}
+          </p>
+
+          <!-- Inline Demo Confirmation Banner -->
+          <div
+            id="enquiry-success-banner"
+            role="status"
+            aria-live="polite"
+            class="hidden mt-5 rounded-2xl border border-gold/40 bg-roast px-4 py-3.5 text-sm text-cream"
+          >
+            <p class="font-semibold text-gold">Enquiry Logged (Demo Mode)</p>
+            <p class="mt-1 text-xs sm:text-sm text-sand/85 leading-relaxed">
+              {visit.demoSuccessMessage}
+            </p>
+          </div>
+
+          <form
+            id="bten-enquiry-form"
+            action={visit.formAction}
+            method="POST"
+            data-demo-mode={String(visit.demoMode)}
+            data-success-message={visit.demoSuccessMessage}
+            class="mt-6 space-y-4"
+          >
+            <div>
+              <label
+                for="enquiry-name"
+                class="block text-xs font-semibold uppercase tracking-wide text-sand/85 mb-1.5"
+              >
+                Your Name
+              </label>
+              <input
+                id="enquiry-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="e.g. Rohan Sharma"
+                class="w-full min-h-[48px] rounded-xl border border-gold/25 bg-roast/80 px-4 text-sm text-cream placeholder:text-sand/45 transition-colors focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="enquiry-phone"
+                  class="block text-xs font-semibold uppercase tracking-wide text-sand/85 mb-1.5"
+                >
+                  Phone / WhatsApp
+                </label>
+                <input
+                  id="enquiry-phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  autocomplete="tel"
+                  placeholder="+91 98XXX XXXXX"
+                  class="w-full min-h-[48px] rounded-xl border border-gold/25 bg-roast/80 px-4 text-sm text-cream placeholder:text-sand/45 transition-colors focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="enquiry-type"
+                  class="block text-xs font-semibold uppercase tracking-wide text-sand/85 mb-1.5"
+                >
+                  Enquiry Type
+                </label>
+                <select
+                  id="enquiry-type"
+                  name="enquiry_type"
+                  required
+                  class="w-full min-h-[48px] rounded-xl border border-gold/25 bg-roast px-4 text-sm text-cream transition-colors focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"
+                >
+                  {visit.enquiryTypes.map((type) => (
+                    <option value={type}>{type}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="enquiry-message"
+                class="block text-xs font-semibold uppercase tracking-wide text-sand/85 mb-1.5"
+              >
+                Message
+              </label>
+              <textarea
+                id="enquiry-message"
+                name="message"
+                rows="4"
+                required
+                placeholder="Tell us about your office chai count, event date, or preferred Gurugram sector..."
+                class="w-full rounded-xl border border-gold/25 bg-roast/80 px-4 py-3 text-sm text-cream placeholder:text-sand/45 transition-colors focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30 resize-y"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-6 text-sm sm:text-base font-semibold text-cream shadow-sm transition-colors duration-200 hover:bg-gold hover:text-espresso cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-espresso"
+            >
+              <span>Send Enquiry (Demo)</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <p class="text-[11px] text-sand/60 text-center">
+              Formspree-ready placeholder · Demo mode logs confirmation locally without sending data.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Floating Demo Confirmation Toast (positioned cleanly above MobileStickyBar) -->
+<div
+  id="enquiry-toast"
+  role="alert"
+  aria-live="polite"
+  class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] max-w-md rounded-2xl bg-espresso text-cream border border-gold/40 px-4 py-3.5 shadow-2xl"
+>
+  <div class="flex items-start justify-between gap-3">
+    <div class="text-xs sm:text-sm leading-snug">
+      <p class="font-semibold text-gold">Demo Enquiry Sent</p>
+      <p id="enquiry-toast-text" class="text-sand/85 mt-0.5"></p>
+    </div>
+    <button
+      id="enquiry-toast-close"
+      type="button"
+      aria-label="Dismiss notification"
+      class="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full text-sand/70 hover:bg-roast hover:text-cream cursor-pointer"
+    >
+      ×
+    </button>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById("bten-enquiry-form") as HTMLFormElement | null;
+  const banner = document.getElementById("enquiry-success-banner");
+  const toast = document.getElementById("enquiry-toast");
+  const toastText = document.getElementById("enquiry-toast-text");
+  const toastClose = document.getElementById("enquiry-toast-close");
+
+  let toastTimer: number | undefined;
+
+  const hideToast = () => {
+    toast?.classList.add("hidden");
+    toast?.classList.remove("toast-enter");
+  };
+
+  toastClose?.addEventListener("click", hideToast);
+
+  form?.addEventListener("submit", (event) => {
+    if (form.dataset.demoMode !== "true") return;
+
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const message =
+      form.dataset.successMessage ||
+      "Demo enquiry received! Thank you for trying the B Ten Cafe demo.";
+
+    banner?.classList.remove("hidden");
+
+    if (toast && toastText) {
+      toastText.textContent = message;
+      toast.classList.remove("hidden");
+      toast.classList.remove("toast-enter");
+      void toast.offsetWidth;
+      toast.classList.add("toast-enter");
+
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(hideToast, 5500);
+    }
+
+    form.reset();
+  });
+</script>

@@ -1,0 +1,32 @@
+---
+import { SITE_DATA } from "../data/site";
+---
+
+<section
+  aria-label="B Ten Cafe highlights"
+  class="bg-sand border-b border-espresso/12"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <dl class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-espresso/12">
+      {SITE_DATA.proofStats.map((stat, index) => (
+        <div
+          class:list={[
+            "py-6 sm:py-7 px-3 sm:px-6 flex flex-col items-center lg:items-start text-center lg:text-left",
+            index % 2 === 1 ? "border-l border-espresso/12" : "",
+            index >= 2 ? "lg:border-l lg:border-espresso/12" : "",
+          ]}
+        >
+          <dt class="order-2 mt-1 text-xs sm:text-sm font-semibold text-espresso leading-snug">
+            {stat.label}
+          </dt>
+          <dd class="order-1 font-display text-3xl sm:text-[2.15rem] font-bold tracking-tight text-espresso leading-none">
+            {stat.value}
+          </dd>
+          <span class="order-3 mt-1 text-[11px] sm:text-xs text-roast/75">
+            {stat.detail}
+          </span>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

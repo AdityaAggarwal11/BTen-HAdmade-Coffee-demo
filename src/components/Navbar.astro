@@ -1,0 +1,160 @@
+---
+import { SITE_DATA } from "../data/site";
+---
+
+<header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-espresso/12">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-18 items-center justify-between gap-4">
+      <!-- Brand Emblem + Wordmark -->
+      <a
+        href="#"
+        class="group inline-flex min-h-[44px] items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded-full pr-2"
+        aria-label={`${SITE_DATA.brand.name} — Home`}
+      >
+        <span
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-espresso text-cream ring-2 ring-gold/45 ring-offset-2 ring-offset-cream transition-transform duration-200 group-hover:scale-105"
+          aria-hidden="true"
+        >
+          <span class="flex flex-col items-center justify-center text-center font-display text-[10px] font-bold leading-none tracking-[0.06em] pl-[0.06em]">
+            <span>B</span>
+            <span>TEN</span>
+          </span>
+        </span>
+        <span class="flex flex-col leading-tight">
+          <span class="font-display text-lg sm:text-xl font-bold tracking-tight text-espresso">
+            {SITE_DATA.brand.name}
+          </span>
+          <span class="text-[11px] font-medium text-roast/75 tracking-wide">
+            {SITE_DATA.featuredOutlet.shortLocation}
+          </span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1 lg:gap-2">
+        {SITE_DATA.navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="inline-flex min-h-[44px] items-center px-3 text-sm font-medium text-ink/85 transition-colors hover:text-terracotta rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+          >
+            {link.label}
+          </a>
+        ))}
+        <a
+          href={SITE_DATA.featuredOutlet.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ml-2 inline-flex min-h-[44px] items-center justify-center rounded-full bg-terracotta px-5 text-sm font-semibold text-cream shadow-sm transition-all duration-200 hover:bg-roast focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+        >
+          Visit Us
+        </a>
+      </nav>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="inline-flex md:hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-espresso/15 bg-sand/60 text-espresso transition-colors hover:bg-sand focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
+        aria-label="Open navigation menu"
+      >
+        <svg
+          id="menu-icon-open"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16" />
+          <path d="M4 12h16" />
+          <path d="M4 17h16" />
+        </svg>
+        <svg
+          id="menu-icon-close"
+          class="hidden h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12" />
+          <path d="M18 6l-12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div
+    id="mobile-menu-drawer"
+    class="hidden md:hidden border-t border-espresso/10 bg-cream px-4 pb-5 pt-3 shadow-lg"
+  >
+    <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+      {SITE_DATA.navLinks.map((link) => (
+        <a
+          href={link.href}
+          data-mobile-nav-link
+          class="flex min-h-[44px] items-center justify-between rounded-xl px-3 text-base font-medium text-ink transition-colors hover:bg-sand hover:text-terracotta"
+        >
+          <span>{link.label}</span>
+          <span class="text-espresso/35" aria-hidden="true">→</span>
+        </a>
+      ))}
+      <div class="mt-3 pt-3 border-t border-espresso/10 flex flex-col gap-2.5">
+        <a
+          href={SITE_DATA.featuredOutlet.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-mobile-nav-link
+          class="flex min-h-[48px] items-center justify-center rounded-full bg-terracotta px-5 text-sm font-semibold text-cream transition-colors hover:bg-roast"
+        >
+          Visit Us — Sector 4 Directions
+        </a>
+        <p class="text-center text-xs text-roast/75">
+          {SITE_DATA.featuredOutlet.hours}
+        </p>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const drawer = document.getElementById("mobile-menu-drawer");
+  const openIcon = document.getElementById("menu-icon-open");
+  const closeIcon = document.getElementById("menu-icon-close");
+  const mobileLinks = document.querySelectorAll("[data-mobile-nav-link]");
+
+  const setOpen = (isOpen: boolean) => {
+    if (!toggle || !drawer || !openIcon || !closeIcon) return;
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+    drawer.classList.toggle("hidden", !isOpen);
+    openIcon.classList.toggle("hidden", isOpen);
+    closeIcon.classList.toggle("hidden", !isOpen);
+  };
+
+  toggle?.addEventListener("click", () => {
+    const currentlyOpen = toggle.getAttribute("aria-expanded") === "true";
+    setOpen(!currentlyOpen);
+  });
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener("click", () => setOpen(false));
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 768) {
+      setOpen(false);
+    }
+  });
+</script>

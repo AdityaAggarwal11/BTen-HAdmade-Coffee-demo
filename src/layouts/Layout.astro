@@ -1,0 +1,62 @@
+---
+import "../styles/global.css";
+import { SITE_DATA } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = SITE_DATA.seo.title,
+  description = SITE_DATA.seo.description,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content={SITE_DATA.seo.themeColor} />
+
+    <!-- Primary & Locality-Focused SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="geo.region" content={SITE_DATA.seo.region} />
+    <meta name="geo.placename" content={SITE_DATA.seo.city} />
+
+    <!-- OpenGraph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={SITE_DATA.seo.locale} />
+    <meta property="og:site_name" content={SITE_DATA.brand.name} />
+
+    <!-- Google Fonts: Fraunces (Display) + Plus Jakarta Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-cream text-ink font-sans min-h-screen flex flex-col selection:bg-terracotta/20 selection:text-espresso">
+    <!-- Compliance Demo Banner -->
+    <div
+      role="banner"
+      class="bg-espresso text-sand/90 border-b border-gold/20 px-4 py-2 text-center text-[11px] sm:text-xs tracking-wide"
+    >
+      <span class="inline-flex items-center justify-center gap-2">
+        <span class="h-1.5 w-1.5 rounded-full bg-gold shrink-0" aria-hidden="true"></span>
+        <span>{SITE_DATA.brand.demoBanner}</span>
+      </span>
+    </div>
+
+    <slot />
+  </body>
+</html>
